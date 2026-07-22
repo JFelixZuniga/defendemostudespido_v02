@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="styles/index/styles.css">
+<script src="styles/index/_ds_bundle.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-sans); color: var(--color-ink); background: var(--color-canvas); }
+  a { color: var(--color-brand-green-dark); text-decoration: none; }
+  a:hover { color: var(--color-brand-green-mid); }
+  @keyframes floatpulse { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes navDrop { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes heroIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes revealUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-stagger > * { opacity: 0; animation: heroIn 0.8s cubic-bezier(0.22,1,0.36,1) both; }
+  .hero-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-stagger > *:nth-child(2) { animation-delay: 0.13s; }
+  .hero-stagger > *:nth-child(3) { animation-delay: 0.21s; }
+  .hero-stagger > *:nth-child(4) { animation-delay: 0.29s; }
+  .hero-stagger > *:nth-child(5) { animation-delay: 0.37s; }
+  .reveal { animation: revealUp both linear; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  .svc-card { transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease; }
+  .svc-card:hover { border-color: var(--color-brand-green-dark) !important; box-shadow: var(--elevation-2); transform: translateY(-3px); }
+  .svc-card .svc-arrow { transition: transform 200ms ease; }
+  .svc-card:hover .svc-arrow { transform: translateX(5px); }
+  .navlink { color: var(--color-ink); }
+  .navlink:hover { color: var(--color-brand-green-dark); }
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--color-canvas);overflow-x:clip;">
+
+  <!-- HEADER -->
+  <header style="position:fixed;top:0;left:0;right:0;width:100%;z-index:50;background:{{ headerBg }};backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid {{ headerBorder }};box-shadow:{{ headerShadow }};transition:background .35s ease, box-shadow .35s ease, padding .35s ease, border-color .35s ease;animation:navDrop .7s cubic-bezier(0.22,1,0.36,1) both;">
+    <div style="max-width:1280px;margin:0 auto;padding:{{ headerPad }};display:flex;align-items:center;justify-content:space-between;gap:24px;transition:padding .35s ease;">
+      <a href="#inicio" style="display:flex;align-items:baseline;gap:10px;color:var(--color-ink);">
+        <span style="font-family:var(--font-sans);font-weight:600;font-size:20px;letter-spacing:-0.5px;color:var(--color-brand-green-dark);">DefendemosTuDespido</span>
+        <span style="font-size:13px;color:var(--color-steel);font-weight:500;">· Abogados Laborales</span>
+      </a>
+      <nav style="display:flex;align-items:center;gap:30px;">
+        <a class="navlink" href="Nosotros.dc.html" style="font-size:15px;font-weight:500;">Nosotros</a>
+        <div style="position:relative;" onMouseEnter="{{ openMenu }}" onMouseLeave="{{ closeMenu }}">
+          <a class="navlink" href="#servicios" style="display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:500;color:var(--color-brand-green-dark);">Servicios <span style="font-size:9px;">▼</span></a>
+          <div style="position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:14px;width:360px;opacity:{{ menuOpacity }};visibility:{{ menuVis }};transition:opacity .18s;">
+           <div style="background:var(--color-canvas);border:1px solid var(--color-hairline);border-radius:var(--radius-lg);padding:8px;box-shadow:var(--elevation-3);">
+            <sc-for list="{{ servicesMenu }}" as="m" hint-placeholder-count="6">
+              <a href="Servicio.dc.html?s={{ m.slug }}" style="display:block;padding:11px 14px;border-radius:var(--radius-md);color:var(--color-slate);font-size:14px;line-height:1.3;font-weight:500;" style-hover="background:var(--color-surface);color:var(--color-brand-green-dark);">{{ m.navLabel }}</a>
+            </sc-for>
+           </div>
+          </div>
+        </div>
+        <a class="navlink" href="#faq" style="font-size:15px;font-weight:500;">Preguntas frecuentes</a>
+        <a class="navlink" href="Contacto.dc.html" style="font-size:15px;font-weight:500;">Contacto</a>
+      </nav>
+      <x-import component-from-global-scope="MongoDBDesignSystem_3d2db9.Button" href="{{ waLink }}" target="_blank" variant="primary" hint-size="auto,40px">Evaluación gratuita</x-import>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" style="position:relative;background:var(--color-brand-teal-deep);overflow:hidden;">
+    <div style="position:absolute;top:-120px;right:-80px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(0,166,96,0.28),transparent 68%);pointer-events:none;"></div>
+    <div style="max-width:1280px;margin:0 auto;padding:150px 32px 96px;display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;position:relative;">
+      <div class="hero-stagger">
+        <span style="display:inline-flex;align-items:center;gap:6px;background:var(--color-brand-green-soft);color:var(--color-brand-green-dark);font-weight:600;font-size:13px;padding:5px 12px;border-radius:var(--radius-full);margin-bottom:26px;letter-spacing:0.3px;">DERECHO LABORAL · TODO CHILE</span>
+        <h1 style="font-family:var(--font-sans);font-weight:500;color:var(--color-on-dark);font-size:68px;line-height:1.08;letter-spacing:-1.5px;margin:0 0 18px;">¿Te despidieron injustamente? <span style="color:var(--color-brand-green);">Háblanos.</span></h1>
+        <p style="color:var(--color-on-dark-muted);font-size:20px;line-height:1.5;margin:0 0 14px;max-width:520px;">No enfrentes a tu empleador solo. Podrías tener derecho a una importante indemnización.</p>
+        <p style="color:var(--color-on-dark-muted);font-size:16px;line-height:1.55;margin:0 0 34px;max-width:500px;opacity:0.85;">Asesoramos y representamos a trabajadores en todo tipo de conflictos laborales, en cualquier región del país.</p>
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+          <x-import component-from-global-scope="MongoDBDesignSystem_3d2db9.Button" href="{{ waLink }}" target="_blank" variant="on-dark" hint-size="auto,44px" style="padding:14px 26px;font-size:16px;">Consulta gratis por WhatsApp →</x-import>
+          <x-import component-from-global-scope="MongoDBDesignSystem_3d2db9.Button" href="#servicios" variant="secondary-on-dark" hint-size="auto,44px" style="padding:14px 26px;font-size:16px;">Ver servicios</x-import>
+        </div>
+      </div>
+      <div style="position:relative;">
+        <div style="border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--elevation-3);border:1px solid var(--color-hairline-dark);">
+          <div style="display:flex;align-items:center;gap:8px;padding:12px 20px;background:#00151e;border-bottom:1px solid rgba(255,255,255,0.08);">
+            <span style="display:flex;gap:6px;"><i style="width:11px;height:11px;border-radius:50%;background:#FF5F57;"></i><i style="width:11px;height:11px;border-radius:50%;background:#FEBC2E;"></i><i style="width:11px;height:11px;border-radius:50%;background:#28C840;"></i></span>
+            <span style="margin-left:8px;font-size:12px;color:var(--color-on-dark-muted);">tu-caso.cl</span>
+          </div>
+          <div style="height:300px;background-image:url('uploads/hero_01.webp');background-size:cover;background-position:center;"></div>
+        </div>
+        <div style="position:absolute;left:-24px;bottom:-26px;background:var(--color-canvas);border:1px solid var(--color-hairline);border-radius:var(--radius-lg);padding:18px 22px;box-shadow:var(--elevation-3);display:flex;align-items:center;gap:14px;">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--color-brand-green);display:flex;align-items:center;justify-content:center;color:var(--color-on-primary);font-weight:600;font-size:18px;">$0</div>
+          <div>
+            <div style="font-size:15px;font-weight:600;color:var(--color-ink);">Sin costo inicial</div>
+            <div style="font-size:13px;color:var(--color-steel);">Solo cobramos si ganamos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div style="max-width:1280px;margin:0 auto;padding:56px 32px 0;">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;">
+      <sc-for list="{{ trust }}" as="t" hint-placeholder-count="4">
+        <div style="background:var(--color-canvas);border:1px solid var(--color-hairline);border-radius:var(--radius-lg);padding:26px 24px;">
+          <div style="color:var(--color-brand-green-dark);margin-bottom:14px;"><span style="font-size:28px;line-height:1;" dangerouslySetInnerHTML="{{ t.iconHtml }}"></span></div>
+          <div style="font-family:var(--font-sans);font-weight:500;color:var(--color-ink);font-size:30px;letter-spacing:-0.5px;margin-bottom:6px;">{{ t.stat }}</div>
+          <div style="color:var(--color-steel);font-size:14px;line-height:1.45;">{{ t.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" style="max-width:1280px;margin:0 auto;padding:96px 32px 0;">
+    <div class="reveal" style="max-width:680px;margin-bottom:48px;">
+      <span style="display:inline-block;font-size:11px;letter-spacing:1px;font-weight:600;text-transform:uppercase;color:var(--color-brand-green-dark);margin-bottom:16px;">Nuestros servicios</span>
+      <h2 style="font-family:var(--font-sans);font-weight:500;font-size:44px;letter-spacing:-1px;color:var(--color-ink);margin:0 0 16px;line-height:1.15;">¿En qué situaciones te podemos ayudar?</h2>
+      <p style="color:var(--color-slate);font-size:18px;line-height:1.55;margin:0;">Identifica tu problema. Cada caso tiene una solución legal, y estamos aquí para hacerla valer por ti.</p>
+    </div>
+    <div class="reveal" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+      <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
+        <a class="svc-card" href="Servicio.dc.html?s={{ s.slug }}" style="display:flex;flex-direction:column;background:var(--color-canvas);border:1px solid var(--color-hairline);border-radius:var(--radius-lg);padding:28px;color:inherit;">
+          <div style="width:52px;height:52px;border-radius:var(--radius-md);background:var(--color-surface-feature);display:flex;align-items:center;justify-content:center;color:var(--color-brand-green-dark);margin-bottom:20px;"><span style="font-size:24px;line-height:1;" dangerouslySetInnerHTML="{{ s.iconHtml }}"></span></div>
+          <h3 style="font-family:var(--font-sans);font-weight:500;font-size:20px;color:var(--color-ink);margin:0 0 10px;line-height:1.3;">{{ s.title }}</h3>
+          <p style="color:var(--color-slate);font-size:15px;line-height:1.55;margin:0 0 18px;">{{ s.desc }}</p>
+          <span style="margin-top:auto;display:inline-flex;align-items:center;gap:6px;color:var(--color-brand-green-dark);font-weight:600;font-size:14px;">Conocer más <span class="svc-arrow">→</span></span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- POR QUÉ ELEGIRNOS -->
+  <section id="nosotros" style="margin-top:96px;background:var(--color-brand-teal-deep);">
+    <div style="max-width:1280px;margin:0 auto;padding:96px 32px;">
+      <div class="reveal" style="max-width:640px;margin-bottom:52px;">
+        <span style="display:inline-block;font-size:11px;letter-spacing:1px;font-weight:600;text-transform:uppercase;color:var(--color-brand-green);margin-bottom:16px;">Por qué elegirnos</span>
+        <h2 style="font-family:var(--font-sans);font-weight:500;font-size:42px;letter-spacing:-1px;color:var(--color-on-dark);margin:0;line-height:1.15;">Resultados reales, personas reales.</h2>
+      </div>
+      <div class="reveal" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+        <sc-for list="{{ reasons }}" as="r" hint-placeholder-count="3">
+          <div style="background:var(--color-brand-teal-mid);border:1px solid var(--color-hairline-dark);border-radius:var(--radius-lg);padding:34px 30px;">
+            <div style="width:50px;height:50px;border-radius:var(--radius-md);background:rgba(0,237,100,0.14);display:flex;align-items:center;justify-content:center;color:var(--color-brand-green);margin-bottom:20px;"><span style="font-size:24px;line-height:1;" dangerouslySetInnerHTML="{{ r.iconHtml }}"></span></div>
+            <h3 style="font-family:var(--font-sans);font-weight:500;font-size:21px;color:var(--color-on-dark);margin:0 0 10px;">{{ r.title }}</h3>
+            <p style="color:var(--color-on-dark-muted);font-size:15px;line-height:1.55;margin:0;">{{ r.desc }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section style="max-width:1280px;margin:0 auto;padding:96px 32px 0;">
+    <div class="reveal" style="max-width:640px;margin-bottom:52px;">
+      <span style="display:inline-block;font-size:11px;letter-spacing:1px;font-weight:600;text-transform:uppercase;color:var(--color-brand-green-dark);margin-bottom:16px;">Cómo trabajamos</span>
+      <h2 style="font-family:var(--font-sans);font-weight:500;font-size:42px;letter-spacing:-1px;color:var(--color-ink);margin:0;line-height:1.15;">Tu caso, en 3 simples pasos.</h2>
+    </div>
+    <div class="reveal" style="position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;">
+      <div style="position:absolute;top:26px;left:16%;right:16%;height:2px;background:repeating-linear-gradient(90deg,var(--color-hairline-strong) 0 8px,transparent 8px 16px);pointer-events:none;"></div>
+      <sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+        <div style="position:relative;">
+          <div style="width:54px;height:54px;border-radius:50%;background:var(--color-brand-green);color:var(--color-on-primary);display:flex;align-items:center;justify-content:center;font-family:var(--font-sans);font-weight:600;font-size:22px;margin-bottom:20px;">{{ st.num }}</div>
+          <h3 style="font-family:var(--font-sans);font-weight:500;font-size:22px;color:var(--color-ink);margin:0 0 10px;">{{ st.title }}</h3>
+          <p style="color:var(--color-slate);font-size:16px;line-height:1.55;margin:0;">{{ st.desc }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="max-width:860px;margin:0 auto;padding:96px 32px 0;">
+    <div class="reveal" style="text-align:center;margin-bottom:44px;">
+      <h2 style="font-family:var(--font-sans);font-weight:500;font-size:42px;letter-spacing:-1px;color:var(--color-ink);margin:0;line-height:1.15;">Preguntas frecuentes</h2>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="3">
+        <div style="background:var(--color-canvas);border:1px solid var(--color-hairline);border-radius:var(--radius-lg);overflow:hidden;">
+          <button onClick="{{ f.toggle }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;border:none;padding:22px 26px;cursor:pointer;text-align:left;font-family:var(--font-sans);font-size:18px;font-weight:500;color:var(--color-ink);">
+            <span>{{ f.q }}</span>
+            <span style="color:var(--color-brand-green-dark);font-size:24px;flex-shrink:0;transition:transform .2s;transform:{{ f.rotate }};">+</span>
+          </button>
+          <div style="max-height:{{ f.maxH }};overflow:hidden;transition:max-height .28s ease;">
+            <p style="padding:0 26px 24px;margin:0;color:var(--color-slate);font-size:16px;line-height:1.6;">{{ f.a }}</p>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section id="contacto" style="max-width:1280px;margin:96px auto 0;padding:0 32px;">
+    <div style="background:var(--color-brand-teal-deep);border-radius:var(--radius-xxl);padding:64px 56px;display:flex;align-items:center;gap:40px;justify-content:space-between;flex-wrap:wrap;position:relative;overflow:hidden;">
+      <div style="position:absolute;right:-60px;bottom:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(0,166,96,0.25),transparent 68%);pointer-events:none;"></div>
+      <div style="position:relative;max-width:620px;">
+        <h2 style="font-family:var(--font-sans);font-weight:500;font-size:38px;letter-spacing:-0.5px;color:var(--color-on-dark);margin:0 0 14px;line-height:1.18;">Escríbenos hoy y analizamos tu caso sin costo inicial.</h2>
+        <p style="color:var(--color-on-dark-muted);font-size:17px;margin:0;line-height:1.5;">No dejes pasar el tiempo legal para demandar — en muchos casos tienes solo 60 días hábiles.</p>
+      </div>
+      <div style="position:relative;display:flex;gap:14px;flex-wrap:wrap;">
+        <x-import component-from-global-scope="MongoDBDesignSystem_3d2db9.Button" href="{{ waLink }}" target="_blank" variant="on-dark" hint-size="auto,44px" style="padding:15px 28px;font-size:16px;">Consultar por WhatsApp →</x-import>
+        <x-import component-from-global-scope="MongoDBDesignSystem_3d2db9.Button" href="Contacto.dc.html" variant="secondary-on-dark" hint-size="auto,44px" style="padding:15px 28px;font-size:16px;">Formulario de contacto</x-import>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background:var(--color-brand-teal-deep);margin-top:80px;border-top:1px solid var(--color-hairline-dark);">
+    <div style="max-width:1280px;margin:0 auto;padding:64px 32px 32px;">
+      <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;padding-bottom:44px;border-bottom:1px solid var(--color-hairline-dark);">
+        <div>
+          <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:18px;"><span style="font-weight:600;font-size:20px;color:var(--color-brand-green);letter-spacing:-0.5px;">DefendemosTuDespido</span><span style="font-size:13px;color:var(--color-on-dark-muted);">· Abogados Laborales</span></div>
+          <p style="color:var(--color-on-dark-muted);font-size:15px;line-height:1.6;margin:0;max-width:320px;">Defendemos a trabajadores en todo Chile. Tu tranquilidad y cada peso que la ley te otorga, es nuestra misión.</p>
+        </div>
+        <div>
+          <div style="color:var(--color-on-dark);font-size:13px;letter-spacing:0.5px;font-weight:600;margin-bottom:16px;">Servicios</div>
+          <div style="display:flex;flex-direction:column;gap:11px;">
+            <sc-for list="{{ servicesMenu }}" as="m" hint-placeholder-count="6">
+              <a href="Servicio.dc.html?s={{ m.slug }}" style="color:var(--color-on-dark-muted);font-size:14.5px;line-height:1.3;" style-hover="color:var(--color-on-dark);">{{ m.navLabel }}</a>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <div style="color:var(--color-on-dark);font-size:13px;letter-spacing:0.5px;font-weight:600;margin-bottom:16px;">Contacto</div>
+          <div style="display:flex;flex-direction:column;gap:11px;color:var(--color-on-dark-muted);font-size:15px;line-height:1.4;">
+            <div>WhatsApp: <a href="{{ waLink }}" target="_blank" style="color:var(--color-brand-green);">+56 9 1234 5678</a></div>
+            <div>Lun – Vie, 07:00 a 19:00 hrs</div>
+            <div>Instagram: <a href="https://instagram.com/defendemostudespido" target="_blank" style="color:var(--color-brand-green);">@defendemostudespido</a></div>
+          </div>
+        </div>
+      </div>
+      <div style="padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;color:var(--color-on-dark-muted);font-size:13px;">
+        <div>© 2026 DefendemosTuDespido · Abogados Laborales. Todos los derechos reservados.</div>
+        <div>Confidencialidad absoluta garantizada en cada consulta.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="{{ waLink }}" target="_blank" style="position:fixed;right:26px;bottom:26px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--color-brand-green);display:flex;align-items:center;justify-content:center;box-shadow:var(--elevation-3);animation:floatpulse 2.8s ease-in-out infinite;" style-hover="background:var(--color-primary-pressed);">
+    <svg viewBox="0 0 24 24" width="32" height="32" fill="var(--color-on-primary)"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.03c-.24.68-1.42 1.31-1.95 1.35-.5.05-1.13.24-3.66-.77-3.08-1.24-5.06-4.4-5.21-4.6-.15-.2-1.25-1.66-1.25-3.17 0-1.51.79-2.25 1.07-2.56.28-.31.61-.38.81-.38.2 0 .41 0 .58.01.19.01.44-.07.68.52.24.6.83 2.06.9 2.21.07.15.12.32.02.52-.1.2-.15.32-.29.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2 1.11.99 2.05 1.29 2.34 1.44.29.15.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.71.81 2 .96.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+  </a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { openFaq: 0, menuOpen: false, scrolled: false };
+
+  componentDidMount() {
+    const hero = document.getElementById('inicio');
+    if (hero && 'IntersectionObserver' in window) {
+      this._io = new IntersectionObserver(([e]) => {
+        this.setState({ scrolled: !e.isIntersecting });
+      }, { rootMargin: "-80px 0px 0px 0px", threshold: 0 });
+      this._io.observe(hero);
+    }
+  }
+  componentWillUnmount() { if (this._io) this._io.disconnect(); }
+
+  renderVals() {
+    const waLink = "https://wa.me/56912345678?text=Hola,%20quisiera%20una%20evaluaci%C3%B3n%20gratuita%20de%20mi%20caso%20laboral.";
+    const icon = (p) => ({ __html: `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>` });
+
+    const services = [
+      { slug: "despido-injustificado", title: "Despido injustificado, indebido o verbal", desc: "Si te despidieron sin causal legal válida o de forma verbal, exigimos los recargos legales sobre tu indemnización.", iconHtml: icon('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9.5 13 3 3"/><path d="m12.5 13-3 3"/>') },
+      { slug: "tutela-laboral", title: "Tutela laboral por vulneración de derechos", desc: "¿Sufriste acoso, discriminación o afectaron tu integridad? La tutela sanciona al empleador y suma indemnizaciones.", iconHtml: icon('<path d="M12 2 4 5v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V5z"/><circle cx="12" cy="10" r="2.2"/><path d="M8.5 15.5a3.6 3.6 0 0 1 7 0"/>') },
+      { slug: "autodespido", title: "Autodespido (despido indirecto)", desc: "Si tu empleador incumple gravemente tu contrato, te ayudamos a autodespedirte legalmente y cobrar lo que corresponde.", iconHtml: icon('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>') },
+      { slug: "nulidad-despido", title: "Nulidad del despido (Ley Bustos)", desc: "Si el empleador no tenía tus cotizaciones al día, el despido es nulo y debe seguir pagando tu sueldo hasta regularizar.", iconHtml: icon('<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 3h6v3H9z"/><path d="m9 13 2 2 4-4"/>') },
+      { slug: "accidentes-trabajo", title: "Accidentes del trabajo y enfermedades", desc: "Tienes derecho a indemnización por daño moral y lucro cesante frente a accidentes o negligencia de la empresa.", iconHtml: icon('<circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/>') },
+      { slug: "finiquito", title: "Finiquito mal calculado o no pagado", desc: "No firmes con dudas. Revisamos vacaciones, años de servicio y descuentos para que no te falte ni un peso.", iconHtml: icon('<path d="M4 3h16v18l-3-2-3 2-2-2-2 2-3-2z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/>') },
+    ];
+
+    const trust = [
+      { stat: "+600", label: "Casos tramitados exitosamente", iconHtml: icon('<path d="M6 9a6 6 0 0 0 12 0"/><path d="M8 21h8"/><path d="M12 15v6"/><path d="M6 3h12v3a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z"/>') },
+      { stat: "4 años", label: "De experiencia exclusiva en derecho laboral", iconHtml: icon('<path d="M12 2 3 6v6c0 5 3.8 8.5 9 10 5.2-1.5 9-5 9-10V6z"/>') },
+      { stat: "100%", label: "Representación en todo Chile", iconHtml: icon('<circle cx="12" cy="10" r="3"/><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11z"/>') },
+      { stat: "$0", label: "Costo por evaluar tu caso", iconHtml: icon('<circle cx="12" cy="12" r="9"/><path d="M15 9.5a2.5 2.5 0 0 0-2.5-1.5h-1a2 2 0 0 0 0 4h1a2 2 0 0 1 0 4h-1A2.5 2.5 0 0 1 9 14.5"/><path d="M12 6v2"/><path d="M12 16v2"/>') },
+    ];
+
+    const reasons = [
+      { title: "Atención personalizada y cercana", desc: "Hablarás directamente con abogados especialistas, no con bots ni intermediarios.", iconHtml: icon('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>') },
+      { title: "Confidencialidad garantizada", desc: "Tu información está 100% segura con nosotros en cada etapa del proceso.", iconHtml: icon('<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>') },
+      { title: "Sin costo inicial", desc: "Evaluamos la viabilidad de tu caso antes de que gastes un peso. Solo cobramos si ganamos.", iconHtml: icon('<circle cx="12" cy="12" r="9"/><path d="M15 9.5a2.5 2.5 0 0 0-2.5-1.5h-1a2 2 0 0 0 0 4h1a2 2 0 0 1 0 4h-1A2.5 2.5 0 0 1 9 14.5"/><path d="M12 6v2"/><path d="M12 16v2"/>') },
+    ];
+
+    const steps = [
+      { num: "1", title: "Escríbenos por WhatsApp", desc: "Cuéntanos qué pasó en un mensaje. La conversación es directa, gratuita y confidencial." },
+      { num: "2", title: "Evaluamos tu caso", desc: "Analizamos la viabilidad y te explicamos con claridad tus derechos y qué podrías recuperar." },
+      { num: "3", title: "Te representamos", desc: "Nos hacemos cargo de demandar lo que te corresponde, en toda regla y en todo Chile." },
+    ];
+
+    const faqData = [
+      { q: "¿Tengo que pagar para que revisen mi caso?", a: "No. Escríbenos hoy mismo y analizamos tu caso sin costo inicial. Solo cobramos si ganamos." },
+      { q: "Vivo fuera de Santiago, ¿pueden tomar mi caso?", a: "Absolutamente. Brindamos representación legal a trabajadores en todo Chile de manera telemática y presencial, según lo requiera el tribunal." },
+      { q: "¿Qué pasa si ya firmé el finiquito?", a: "Si lo firmaste con la reserva de derechos adecuada, aún podemos demandar. Si no estás seguro, contáctanos urgentemente para revisar el documento." },
+    ];
+    const faqs = faqData.map((f, i) => {
+      const open = this.state.openFaq === i;
+      return { q: f.q, a: f.a, maxH: open ? "240px" : "0px", rotate: open ? "rotate(45deg)" : "rotate(0deg)", toggle: () => this.setState(s => ({ openFaq: s.openFaq === i ? -1 : i })) };
+    });
+
+    const servicesMenu = services.map(s => ({ slug: s.slug, navLabel: s.title }));
+    const scrolled = this.state.scrolled;
+    return {
+      waLink, services, trust, reasons, steps, faqs, servicesMenu,
+      headerBg: scrolled ? "rgba(255,255,255,0.82)" : "rgba(255,255,255,0.98)",
+      headerBorder: scrolled ? "var(--color-hairline)" : "var(--color-hairline-soft)",
+      headerShadow: scrolled ? "var(--elevation-1)" : "none",
+      headerPad: scrolled ? "10px 32px" : "16px 32px",
+      menuOpacity: this.state.menuOpen ? "1" : "0",
+      menuVis: this.state.menuOpen ? "visible" : "hidden",
+      openMenu: () => this.setState({ menuOpen: true }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+    };
+  }
+}
+</script>
+</body>
+</html>

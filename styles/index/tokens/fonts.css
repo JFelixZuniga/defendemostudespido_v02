@@ -1,0 +1,7 @@
+/* MongoDB Design System — Webfonts
+ * Euclid Circular A is a proprietary MongoDB face and cannot be shipped here.
+ * SUBSTITUTION: "Onest" (Google Fonts) — a contemporary geometric sans that
+ * closely matches Euclid's circular forms and confident-but-not-playful tone.
+ * Code face "Source Code Pro" is loaded from Google Fonts as specified.
+ * >>> Replace with licensed Euclid Circular A .woff2 files when available. <<< */
+@import url('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap');

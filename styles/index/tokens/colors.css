@@ -1,0 +1,62 @@
+/* MongoDB Design System — Color tokens
+ * Hex values reflect MongoDB's public brand palette roles as described in the
+ * source spec. Base values first, then semantic aliases. */
+:root {
+  /* Brand — green */
+  --color-brand-green: #00ED64;        /* the signal: bright pill CTA */
+  --color-brand-green-dark: #00684A;   /* inline links, secondary green */
+  --color-brand-green-mid: #00A660;    /* atmospheric mid-green */
+  --color-brand-green-soft: #C3F3D7;   /* pale mint success / featured tier */
+
+  /* Brand — teal */
+  --color-brand-teal-deep: #001E2B;    /* hero bands, footer, dark canvas */
+  --color-brand-teal: #023430;         /* mid-spectrum teal */
+  --color-brand-teal-mid: #0C4A43;     /* lighter teal hero platform cards */
+
+  /* Category accents — course tags ONLY */
+  --color-accent-purple: #8F4AF2;
+  --color-accent-orange: #E8863A;
+  --color-accent-pink: #ED4C8C;
+  --color-accent-blue: #016BF8;
+
+  /* Surface */
+  --color-canvas: #FFFFFF;
+  --color-canvas-dark: #001E2B;
+  --color-surface: #F9FBFA;
+  --color-surface-soft: #F1F5F4;
+  --color-surface-feature: #E3FCF7;    /* pale mint featured pricing tier */
+
+  /* Hairlines / borders */
+  --color-hairline: #E8EDEB;
+  --color-hairline-soft: #F0F3F2;
+  --color-hairline-strong: #C1C7C6;
+  --color-hairline-dark: rgba(255, 255, 255, 0.15);
+
+  /* Text */
+  --color-ink: #001E2B;
+  --color-charcoal: #1C2D38;
+  --color-slate: #3D4F58;
+  --color-steel: #5C6C75;
+  --color-stone: #7A8A93;
+  --color-muted: #A0AEB5;
+  --color-on-dark: #FFFFFF;
+  --color-on-dark-muted: rgba(255, 255, 255, 0.72);
+  --color-on-primary: #001E2B;         /* text on bright green */
+
+  /* Interaction */
+  --color-primary-pressed: #00C455;
+
+  /* Semantic */
+  --color-semantic-warning-bg: #FFEC9E;
+  --color-semantic-warning-text: #944F01;
+
+  /* Aliases (semantic) */
+  --text-primary: var(--color-ink);
+  --text-secondary: var(--color-slate);
+  --text-tertiary: var(--color-steel);
+  --surface-page: var(--color-canvas);
+  --surface-card: var(--color-canvas);
+  --border-default: var(--color-hairline);
+  --accent-primary: var(--color-brand-green);
+  --accent-link: var(--color-brand-green-dark);
+}

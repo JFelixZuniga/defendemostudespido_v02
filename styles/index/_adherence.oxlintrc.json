@@ -1,0 +1,383 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/buttons/**",
+              "components/cards/**",
+              "components/code/**",
+              "components/feedback/**",
+              "components/forms/**",
+              "components/navigation/**",
+              "ui_kits/marketing/**",
+              "ui_kits/pricing/**",
+              "ui_kits/university/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Onest|Source Code Pro))/i]",
+        "message": "Font not provided by the design system. Available: Onest, Source Code Pro."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|children|key|ref|className|style|children)$/]",
+        "message": "<Badge> doesn't accept that prop. Declared props: variant, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|disabled|href|as|children|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: variant, disabled, href, as, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|elevation|radius|children|key|ref|className|style|children)$/]",
+        "message": "<Card> doesn't accept that prop. Declared props: variant, elevation, radius, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute[name.name='radius'] > Literal[value!=/^(?:md|lg|xl|xxl)$/]",
+        "message": "<Card> radius must be one of 'md' | 'lg' | 'xl' | 'xxl'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CodeBlock'] > JSXAttribute > JSXIdentifier[name!=/^(?:mockup|filename|children|key|ref|className|style|children)$/]",
+        "message": "<CodeBlock> doesn't accept that prop. Declared props: mockup, filename, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CourseCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:category|categoryColor|title|description|action|href|key|ref|className|style|children)$/]",
+        "message": "<CourseCard> doesn't accept that prop. Declared props: category, categoryColor, title, description, action, href."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PricingCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|price|unit|description|features|cta|ctaVariant|featured|badge|key|ref|className|style|children)$/]",
+        "message": "<PricingCard> doesn't accept that prop. Declared props: name, price, unit, description, features, cta, ctaVariant, featured, badge."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PromoBanner'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|linkText|href|key|ref|className|style|children)$/]",
+        "message": "<PromoBanner> doesn't accept that prop. Declared props: children, linkText, href."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TabItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|label|key|ref|className|style|children)$/]",
+        "message": "<TabItem> doesn't accept that prop. Declared props: value, label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TextInput'] > JSXAttribute > JSXIdentifier[name!=/^(?:size|key|ref|className|style|children)$/]",
+        "message": "<TextInput> doesn't accept that prop. Declared props: size."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TextInput'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:md|lg)$/]",
+        "message": "<TextInput> size must be one of 'md' | 'lg'."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Badge": {
+        "replaces": []
+      },
+      "Button": {
+        "replaces": []
+      },
+      "Card": {
+        "replaces": []
+      },
+      "CodeBlock": {
+        "replaces": []
+      },
+      "CourseCard": {
+        "replaces": []
+      },
+      "PricingCard": {
+        "replaces": []
+      },
+      "PromoBanner": {
+        "replaces": []
+      },
+      "TabItem": {
+        "replaces": []
+      },
+      "TextInput": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--accent-link",
+      "--accent-primary",
+      "--border-default",
+      "--color-accent-blue",
+      "--color-accent-orange",
+      "--color-accent-pink",
+      "--color-accent-purple",
+      "--color-brand-green",
+      "--color-brand-green-dark",
+      "--color-brand-green-mid",
+      "--color-brand-green-soft",
+      "--color-brand-teal",
+      "--color-brand-teal-deep",
+      "--color-brand-teal-mid",
+      "--color-canvas",
+      "--color-canvas-dark",
+      "--color-charcoal",
+      "--color-hairline",
+      "--color-hairline-dark",
+      "--color-hairline-soft",
+      "--color-hairline-strong",
+      "--color-ink",
+      "--color-muted",
+      "--color-on-dark",
+      "--color-on-dark-muted",
+      "--color-on-primary",
+      "--color-primary-pressed",
+      "--color-semantic-warning-bg",
+      "--color-semantic-warning-text",
+      "--color-slate",
+      "--color-steel",
+      "--color-stone",
+      "--color-surface",
+      "--color-surface-feature",
+      "--color-surface-soft",
+      "--container-gutter",
+      "--container-max",
+      "--elevation-0",
+      "--elevation-1",
+      "--elevation-2",
+      "--elevation-3",
+      "--elevation-4",
+      "--font-code",
+      "--font-sans",
+      "--radius-full",
+      "--radius-lg",
+      "--radius-md",
+      "--radius-sm",
+      "--radius-xl",
+      "--radius-xs",
+      "--radius-xxl",
+      "--space-hero",
+      "--space-lg",
+      "--space-md",
+      "--space-section",
+      "--space-section-lg",
+      "--space-sm",
+      "--space-xl",
+      "--space-xs",
+      "--space-xxl",
+      "--space-xxs",
+      "--surface-card",
+      "--surface-page",
+      "--text-primary",
+      "--text-secondary",
+      "--text-tertiary",
+      "--type-body-md-lh",
+      "--type-body-md-ls",
+      "--type-body-md-size",
+      "--type-body-md-weight",
+      "--type-body-sm-lh",
+      "--type-body-sm-ls",
+      "--type-body-sm-medium-weight",
+      "--type-body-sm-size",
+      "--type-body-sm-weight",
+      "--type-button-md-lh",
+      "--type-button-md-size",
+      "--type-button-md-weight",
+      "--type-caption-bold-lh",
+      "--type-caption-bold-size",
+      "--type-caption-bold-weight",
+      "--type-code-md-lh",
+      "--type-code-md-size",
+      "--type-code-md-weight",
+      "--type-display-lg-lh",
+      "--type-display-lg-ls",
+      "--type-display-lg-size",
+      "--type-display-lg-weight",
+      "--type-heading-1-lh",
+      "--type-heading-1-ls",
+      "--type-heading-1-size",
+      "--type-heading-1-weight",
+      "--type-heading-2-lh",
+      "--type-heading-2-ls",
+      "--type-heading-2-size",
+      "--type-heading-2-weight",
+      "--type-heading-3-lh",
+      "--type-heading-3-ls",
+      "--type-heading-3-size",
+      "--type-heading-3-weight",
+      "--type-heading-4-lh",
+      "--type-heading-4-ls",
+      "--type-heading-4-size",
+      "--type-heading-4-weight",
+      "--type-heading-5-lh",
+      "--type-heading-5-ls",
+      "--type-heading-5-size",
+      "--type-heading-5-weight",
+      "--type-hero-display-lh",
+      "--type-hero-display-ls",
+      "--type-hero-display-size",
+      "--type-hero-display-weight",
+      "--type-micro-uppercase-lh",
+      "--type-micro-uppercase-ls",
+      "--type-micro-uppercase-size",
+      "--type-micro-uppercase-weight",
+      "--type-subtitle-lh",
+      "--type-subtitle-ls",
+      "--type-subtitle-size",
+      "--type-subtitle-weight"
+    ],
+    "tokenKinds": {
+      "--color-brand-green": "color",
+      "--color-brand-green-dark": "color",
+      "--color-brand-green-mid": "color",
+      "--color-brand-green-soft": "color",
+      "--color-brand-teal-deep": "color",
+      "--color-brand-teal": "color",
+      "--color-brand-teal-mid": "color",
+      "--color-accent-purple": "color",
+      "--color-accent-orange": "color",
+      "--color-accent-pink": "color",
+      "--color-accent-blue": "color",
+      "--color-canvas": "color",
+      "--color-canvas-dark": "color",
+      "--color-surface": "color",
+      "--color-surface-soft": "color",
+      "--color-surface-feature": "color",
+      "--color-hairline": "color",
+      "--color-hairline-soft": "color",
+      "--color-hairline-strong": "color",
+      "--color-hairline-dark": "color",
+      "--color-ink": "color",
+      "--color-charcoal": "color",
+      "--color-slate": "color",
+      "--color-steel": "color",
+      "--color-stone": "color",
+      "--color-muted": "color",
+      "--color-on-dark": "color",
+      "--color-on-dark-muted": "color",
+      "--color-on-primary": "color",
+      "--color-primary-pressed": "color",
+      "--color-semantic-warning-bg": "color",
+      "--color-semantic-warning-text": "font",
+      "--text-primary": "font",
+      "--text-secondary": "font",
+      "--text-tertiary": "font",
+      "--surface-page": "color",
+      "--surface-card": "color",
+      "--border-default": "color",
+      "--accent-primary": "color",
+      "--accent-link": "color",
+      "--font-sans": "font",
+      "--font-code": "font",
+      "--type-hero-display-size": "font",
+      "--type-hero-display-lh": "font",
+      "--type-hero-display-ls": "font",
+      "--type-hero-display-weight": "font",
+      "--type-display-lg-size": "font",
+      "--type-display-lg-lh": "font",
+      "--type-display-lg-ls": "font",
+      "--type-display-lg-weight": "font",
+      "--type-heading-1-size": "font",
+      "--type-heading-1-lh": "font",
+      "--type-heading-1-ls": "font",
+      "--type-heading-1-weight": "font",
+      "--type-heading-2-size": "font",
+      "--type-heading-2-lh": "font",
+      "--type-heading-2-ls": "font",
+      "--type-heading-2-weight": "font",
+      "--type-heading-3-size": "font",
+      "--type-heading-3-lh": "font",
+      "--type-heading-3-ls": "font",
+      "--type-heading-3-weight": "font",
+      "--type-heading-4-size": "font",
+      "--type-heading-4-lh": "font",
+      "--type-heading-4-ls": "font",
+      "--type-heading-4-weight": "font",
+      "--type-heading-5-size": "font",
+      "--type-heading-5-lh": "font",
+      "--type-heading-5-ls": "font",
+      "--type-heading-5-weight": "font",
+      "--type-subtitle-size": "font",
+      "--type-subtitle-lh": "font",
+      "--type-subtitle-ls": "font",
+      "--type-subtitle-weight": "font",
+      "--type-body-md-size": "font",
+      "--type-body-md-lh": "font",
+      "--type-body-md-ls": "font",
+      "--type-body-md-weight": "font",
+      "--type-body-sm-size": "font",
+      "--type-body-sm-lh": "font",
+      "--type-body-sm-ls": "font",
+      "--type-body-sm-weight": "font",
+      "--type-body-sm-medium-weight": "font",
+      "--type-caption-bold-size": "font",
+      "--type-caption-bold-lh": "font",
+      "--type-caption-bold-weight": "font",
+      "--type-micro-uppercase-size": "font",
+      "--type-micro-uppercase-lh": "font",
+      "--type-micro-uppercase-ls": "font",
+      "--type-micro-uppercase-weight": "font",
+      "--type-button-md-size": "font",
+      "--type-button-md-lh": "font",
+      "--type-button-md-weight": "font",
+      "--type-code-md-size": "font",
+      "--type-code-md-lh": "font",
+      "--type-code-md-weight": "font",
+      "--space-xxs": "spacing",
+      "--space-xs": "spacing",
+      "--space-sm": "spacing",
+      "--space-md": "spacing",
+      "--space-lg": "spacing",
+      "--space-xl": "spacing",
+      "--space-xxl": "spacing",
+      "--space-section": "spacing",
+      "--space-section-lg": "spacing",
+      "--space-hero": "spacing",
+      "--container-max": "spacing",
+      "--container-gutter": "spacing",
+      "--radius-xs": "radius",
+      "--radius-sm": "radius",
+      "--radius-md": "radius",
+      "--radius-lg": "radius",
+      "--radius-xl": "radius",
+      "--radius-xxl": "radius",
+      "--radius-full": "radius",
+      "--elevation-0": "shadow",
+      "--elevation-1": "shadow",
+      "--elevation-2": "shadow",
+      "--elevation-3": "shadow",
+      "--elevation-4": "shadow"
+    },
+    "fontFamilies": [
+      "Onest",
+      "Source Code Pro"
+    ]
+  }
+}
